@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- KakaoTalk & Open Graph Thumbnail Metadata (Auto-Patched by v4.0) -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://bh-master.github.io/byeolha-newyear/">
+    <meta property="og:url" content="https://bh-master.github.io/byeolha-newyear2027/">
     <meta property="og:title" content="2027년 1월 1일 첫 해돋이와 새해 선물이 도착했어요 🌅">
     <meta property="og:description" content="직접 터치해서 액운을 털어내고 2027 황금 새해 선물을 열어보세요!">
-    <meta property="og:image" content="https://bh-master.github.io/byeolha-newyear/og-2027.jpg">
+    <meta property="og:image" content="https://bh-master.github.io/byeolha-newyear2027/og-2027.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="2027년 1월 1일 첫 해돋이와 새해 선물이 도착했어요 🌅">
     <meta name="twitter:description" content="직접 터치해서 액운을 털어내고 2027 황금 새해 선물을 열어보세요!">
-    <meta name="twitter:image" content="https://bh-master.github.io/byeolha-newyear/og-2027.jpg">
+    <meta name="twitter:image" content="https://bh-master.github.io/byeolha-newyear2027/og-2027.jpg">
     <title>2027년 1월 1일 첫 해돋이와 새해 선물이 도착했어요 🌅</title>
     <style>
         /* ZERO-FLASH BOOT CLOAK */
@@ -494,8 +494,12 @@
             var DEFAULT_TARGET = "friend";
             var DEFAULT_GIFT = "1";
             var DEFAULT_COUPON_RAW = "";
-            var DEFAULT_BASE_URL = "https://bh-master.github.io/byeolha-newyear/";
+            var DEFAULT_BASE_URL = "https://bh-master.github.io/byeolha-newyear2027/";
             var ENABLE_PNG_SAVE = "1" !== "0";
+            var ENABLE_DOMAIN_LOCK = "1" !== "0";
+            var ENABLE_ANTI_INSPECT = "1" !== "0";
+            var LOCKED_HOST = "bh-master.github.io";
+            var LOCKED_PATH = "/byeolha-newyear2027";
             var ANALYTICS_ENDPOINT = "";
 
             if (DEFAULT_SENDER_RAW.indexOf("__") === 0) DEFAULT_SENDER_RAW = "";
@@ -504,7 +508,9 @@
             if (DEFAULT_TARGET.indexOf("__") === 0) DEFAULT_TARGET = "parent";
             if (DEFAULT_GIFT.indexOf("__") === 0) DEFAULT_GIFT = "1";
             if (DEFAULT_COUPON_RAW.indexOf("__") === 0) DEFAULT_COUPON_RAW = "";
-            if (DEFAULT_BASE_URL.indexOf("__") === 0) DEFAULT_BASE_URL = "https://bh-master.github.io/byeolha-newyear/";
+            if (DEFAULT_BASE_URL.indexOf("__") === 0) DEFAULT_BASE_URL = "https://bh-master.github.io/byeolha-newyear2027/";
+            if (LOCKED_HOST.indexOf("__") === 0) LOCKED_HOST = "bh-master.github.io";
+            if (LOCKED_PATH.indexOf("__") === 0) LOCKED_PATH = "/byeolha-newyear2027";
             if (ANALYTICS_ENDPOINT.indexOf("__") === 0) ANALYTICS_ENDPOINT = "";
 
             var FALLBACK_PARENT_SENDER = "우리 관장님";
@@ -678,6 +684,10 @@
                 coupon: couponText,
                 parentLocked: parentLocked,
                 enablePngSave: ENABLE_PNG_SAVE,
+                enableDomainLock: ENABLE_DOMAIN_LOCK,
+                enableAntiInspect: ENABLE_ANTI_INSPECT,
+                lockedHost: LOCKED_HOST,
+                lockedPath: LOCKED_PATH,
                 analyticsEndpoint: ANALYTICS_ENDPOINT,
                 defaultBaseUrl: DEFAULT_BASE_URL,
                 THEME_META: THEME_META,
@@ -1113,6 +1123,68 @@
             "use strict";
             var B = window.__BH_BOOT__;
             var stageShell = document.getElementById("stageShell");
+
+            // =================================================================
+            // ANTI-CLONE SHIELD 1: DOMAIN LOCK (BLOCKS UNAUTHORIZED CLONES)
+            // Safely permits local file & patcher srcdoc preview
+            // =================================================================
+            (function enforceDomainLock() {
+                if (!B || !B.enableDomainLock || !B.lockedHost) return;
+                var proto = window.location.protocol;
+                var host = (window.location.hostname || "").toLowerCase();
+                var path = (window.location.pathname || "/").toLowerCase();
+                var isLocalOrPreview = (
+                    proto === "file:" || proto === "about:" || proto === "blob:" ||
+                    !host || host === "localhost" || host === "127.0.0.1" ||
+                    path.indexOf("srcdoc") !== -1
+                );
+                if (isLocalOrPreview) return;
+
+                var expectedHost = String(B.lockedHost || "").toLowerCase();
+                var expectedPath = String(B.lockedPath || "").toLowerCase().replace(/\/+$/, "");
+                var hostMatches = (host === expectedHost);
+                var pathMatches = (!expectedPath || path === expectedPath || path.indexOf(expectedPath + "/") === 0);
+
+                if (!hostMatches || !pathMatches) {
+                    if (stageShell) {
+                        stageShell.innerHTML =
+                            "<div style=\"width:100%;max-width:360px;padding:28px 22px;border-radius:24px;background:rgba(15,23,42,0.95);border:2px solid #fbbf24;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.65);\">" +
+                            "<div style=\"font-size:40px;margin-bottom:8px;\">🔒</div>" +
+                            "<h2 style=\"margin:0 0 10px;font-size:18px;font-weight:900;color:#fde047;\">공식 배포 주소 전용 카드입니다</h2>" +
+                            "<p style=\"margin:0 0 18px;font-size:13px;line-height:1.65;color:#e2e8f0;word-break:keep-all;\">이 2027 새해 카드는 별하 공식 배포 링크에서만 정상 실행되도록 보호되어 있습니다.<br>아래 공식 링크로 이동해 이용해 주세요.</p>" +
+                            "<a id=\"bhOfficialRedirectLink\" href=\"#\" style=\"display:inline-block;width:100%;padding:13px 16px;border-radius:14px;background:linear-gradient(90deg,#f59e0b,#fde047,#f59e0b);color:#0f172a;font-size:14px;font-weight:900;text-decoration:none;\">🌅 공식 2027 새해 카드 열기</a>" +
+                            "</div>";
+                        var linkEl = document.getElementById("bhOfficialRedirectLink");
+                        if (linkEl) linkEl.href = B.defaultBaseUrl || "https://bh-master.github.io/byeolha-newyear2027/";
+                    }
+                    throw new Error("BYEOLHA_DOMAIN_LOCK_ACTIVE");
+                }
+            })();
+
+            // =================================================================
+            // ANTI-CLONE SHIELD 2: RIGHT-CLICK & SOURCE VIEW SHORTCUT BLOCKER
+            // Preserves typing/pasting inside Director Modal inputs
+            // =================================================================
+            if (B && B.enableAntiInspect) {
+                document.addEventListener("contextmenu", function (e) {
+                    var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+                    if (tag === "INPUT" || tag === "TEXTAREA") return;
+                    e.preventDefault();
+                });
+                document.addEventListener("dragstart", function (e) { e.preventDefault(); });
+                document.addEventListener("keydown", function (e) {
+                    var key = (e.key || "").toUpperCase();
+                    var ctrl = e.ctrlKey || e.metaKey;
+                    if (
+                        key === "F12" ||
+                        (ctrl && key === "U") ||
+                        (ctrl && key === "S") ||
+                        (ctrl && e.shiftKey && (key === "I" || key === "J" || key === "C"))
+                    ) {
+                        e.preventDefault();
+                    }
+                });
+            }
 
             var SCRATCH_CARDS = {
                 parent: [
@@ -1883,7 +1955,7 @@
                 if ((proto === "http:" || proto === "https:") && window.location.origin && window.location.origin !== "null" && window.location.pathname.indexOf("srcdoc") === -1) {
                     return window.location.origin + window.location.pathname;
                 }
-                return B.defaultBaseUrl || "https://bh-master.github.io/byeolha-newyear/";
+                return B.defaultBaseUrl || "https://bh-master.github.io/byeolha-newyear2027/";
             }
 
             function buildShareKakaoPayload() {
