@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- KakaoTalk & Open Graph Thumbnail Metadata (Auto-Patched by v4.0) -->
+    <!-- KakaoTalk & Open Graph Thumbnail Metadata (Auto-Patched by v4.2) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bh-master.github.io/byeolha-newyear2027/">
     <meta property="og:title" content="2027년 1월 1일 첫 해돋이와 새해 선물이 도착했어요 🌅">
     <meta property="og:description" content="직접 터치해서 액운을 털어내고 2027 황금 새해 선물을 열어보세요!">
-    <meta property="og:image" content="https://bh-master.github.io/byeolha-newyear2027/og-2027.jpg">
+    <meta property="og:image" content="https://bh-master.github.io/byeolha-newyear2027/og-2027-v2.jpg?v=42">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="2027년 1월 1일 첫 해돋이와 새해 선물이 도착했어요 🌅">
     <meta name="twitter:description" content="직접 터치해서 액운을 털어내고 2027 황금 새해 선물을 열어보세요!">
-    <meta name="twitter:image" content="https://bh-master.github.io/byeolha-newyear2027/og-2027.jpg">
+    <meta name="twitter:image" content="https://bh-master.github.io/byeolha-newyear2027/og-2027-v2.jpg?v=42">
     <title>2027년 1월 1일 첫 해돋이와 새해 선물이 도착했어요 🌅</title>
     <style>
         /* ZERO-FLASH BOOT CLOAK */
@@ -432,7 +432,7 @@
             padding: 6px 8px; cursor: pointer;
         }
 
-        /* Modals (Director Edit + PNG Long-Press Save Modal) */
+        /* Modals */
         .modal-backdrop {
             position: fixed; inset: 0; z-index: 60;
             background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
@@ -514,7 +514,7 @@
             if (ANALYTICS_ENDPOINT.indexOf("__") === 0) ANALYTICS_ENDPOINT = "";
 
             var FALLBACK_PARENT_SENDER = "우리 관장님";
-            var FALLBACK_FRIEND_SENDER = "정규화 관장";
+            var FALLBACK_FRIEND_SENDER = "우리 관장";
 
             var THEME_META = {
                 board: {
@@ -1053,7 +1053,7 @@
             <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;">
                 <div style="padding:12px;border-radius:14px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.35);">
                     <label for="dirNameInput" style="display:block;font-size:12px;font-weight:900;color:#fde047;margin-bottom:6px;">✏️ 1. 보내는 분 이름 수정 (도장명 / 관장님 성함)</label>
-                    <input id="dirNameInput" type="text" maxlength="30" class="field-input" placeholder="예: 별하가람합기월드 정규화 관장님">
+                    <input id="dirNameInput" type="text" maxlength="30" class="field-input" placeholder="예: 열정마스터 유태삼 관장님">
                     <label for="dirRecipientInput" style="display:block;font-size:11.5px;font-weight:800;color:#cbd5e1;margin:8px 0 5px;">💌 받는 분 호칭 (선택 — 단체 발송 시 비움)</label>
                     <input id="dirRecipientInput" type="text" maxlength="24" class="field-input" placeholder="예: 소중한 학부모님 / 김철수 대표님">
                 </div>
@@ -1117,17 +1117,14 @@
 
     <div id="cardToast" class="toast-pop">복사되었습니다!</div>
 
-    <!-- INTERACTIVE ENGINE + PRO PNG RENDERER + OPTIONAL WEBHOOK -->
+    <!-- INTERACTIVE ENGINE + PRO PNG RENDERER + ANTI-CLONE SHIELD -->
     <script>
         (function () {
             "use strict";
             var B = window.__BH_BOOT__;
             var stageShell = document.getElementById("stageShell");
 
-            // =================================================================
-            // ANTI-CLONE SHIELD 1: DOMAIN LOCK (BLOCKS UNAUTHORIZED CLONES)
-            // Safely permits local file & patcher srcdoc preview
-            // =================================================================
+            // ANTI-CLONE SHIELD 1: DOMAIN LOCK
             (function enforceDomainLock() {
                 if (!B || !B.enableDomainLock || !B.lockedHost) return;
                 var proto = window.location.protocol;
@@ -1161,10 +1158,7 @@
                 }
             })();
 
-            // =================================================================
             // ANTI-CLONE SHIELD 2: RIGHT-CLICK & SOURCE VIEW SHORTCUT BLOCKER
-            // Preserves typing/pasting inside Director Modal inputs
-            // =================================================================
             if (B && B.enableAntiInspect) {
                 document.addEventListener("contextmenu", function (e) {
                     var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
@@ -1221,7 +1215,6 @@
             var scratchCheckTick = 0;
             var lastPngBlobUrl = null;
 
-            // Optional Lightweight Analytics Beacon (Zero impact if endpoint empty)
             function sendAnalyticsEvent(evName) {
                 if (!B.analyticsEndpoint) return;
                 try {
@@ -1234,7 +1227,6 @@
                 } catch (e) {}
             }
 
-            // HAPTIC ENGINE
             var hapticOn = true;
             var HAPTIC_PATTERNS = {
                 tap1: [35], tap2: [45, 25, 45], finalBreak: [65, 30, 130],
@@ -1253,7 +1245,6 @@
                 }
             }
 
-            // WEB AUDIO SYNTHESIZER
             var soundOn = true;
             var audioCtx = null;
             var bgmLoopId = null;
@@ -1269,8 +1260,7 @@
 
             function playWoodNoise(duration, filterFreq, gainPeak) {
                 if (!soundOn) return;
-                var ctx = ensureAudio();
-                if (!ctx) return;
+                var ctx = ensureAudio(); if (!ctx) return;
                 var bufSize = Math.floor(ctx.sampleRate * duration);
                 var buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
                 var data = buf.getChannelData(0);
@@ -1283,8 +1273,7 @@
 
             function chimeNote(freq, delay, dur, vol, waveType) {
                 if (!soundOn) return;
-                var ctx = ensureAudio();
-                if (!ctx) return;
+                var ctx = ensureAudio(); if (!ctx) return;
                 var t = ctx.currentTime + delay;
                 var osc = ctx.createOscillator();
                 var gain = ctx.createGain();
@@ -1356,7 +1345,6 @@
                 chimeNote(1318.5, 0.18, 1.2, 0.12, "sine");
             }
 
-            // PARTICLES
             var dawnCanvas = document.getElementById("dawnCanvas");
             var dawnCtx = dawnCanvas.getContext("2d");
             var burstCanvas = document.getElementById("burstCanvas");
@@ -1402,7 +1390,6 @@
                 requestAnimationFrame(renderLoop);
             }
 
-            // STAGE 1 RITUAL CONTROLLER
             var s1 = document.getElementById("stage1View");
             var s2 = document.getElementById("stage2View");
             var s3 = document.getElementById("stage3View");
@@ -1648,23 +1635,15 @@
                 sendAnalyticsEvent("gift_pass_boarded");
             });
 
-            // =================================================================
-            // SENIOR ARCHITECT PRO UPGRADE: 1080x1350 STUDIO PNG CARD EXPORTER
-            // Works on PC, Android, iOS & KakaoTalk WebView (Long-Press Modal!)
-            // =================================================================
+            // 1080x1350 STUDIO PNG CARD EXPORTER
             function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
                 var chars = String(text || "").split("");
-                var line = "";
-                var currY = y;
+                var line = ""; var currY = y;
                 for (var n = 0; n < chars.length; n++) {
                     var testLine = line + chars[n];
                     if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-                        ctx.fillText(line, x, currY);
-                        line = chars[n];
-                        currY += lineHeight;
-                    } else {
-                        line = testLine;
-                    }
+                        ctx.fillText(line, x, currY); line = chars[n]; currY += lineHeight;
+                    } else line = testLine;
                 }
                 if (line) ctx.fillText(line, x, currY);
                 return currY;
@@ -1672,170 +1651,94 @@
 
             function drawRoundRect(ctx, x, y, w, h, r) {
                 ctx.beginPath();
-                ctx.moveTo(x + r, y);
-                ctx.lineTo(x + w - r, y);
-                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-                ctx.lineTo(x + w, y + h - r);
-                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-                ctx.lineTo(x + r, y + h);
-                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-                ctx.lineTo(x, y + r);
-                ctx.quadraticCurveTo(x, y, x + r, y);
-                ctx.closePath();
+                ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
             }
 
             function exportResultCardPng(giftType) {
                 var cv = document.createElement("canvas");
-                cv.width = 1080;
-                cv.height = 1350;
+                cv.width = 1080; cv.height = 1350;
                 var ctx = cv.getContext("2d");
 
-                // Background palette by gift style
                 var bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-                if (giftType === "1") {
-                    bg.addColorStop(0, "#0f172a"); bg.addColorStop(0.5, "#1e1b4b"); bg.addColorStop(1, "#090d16");
-                } else if (giftType === "2") {
-                    bg.addColorStop(0, "#064e3b"); bg.addColorStop(0.5, "#0f3d36"); bg.addColorStop(1, "#051916");
-                } else {
-                    bg.addColorStop(0, "#111827"); bg.addColorStop(0.5, "#1e1b2e"); bg.addColorStop(1, "#090d16");
-                }
-                ctx.fillStyle = bg;
-                ctx.fillRect(0, 0, 1080, 1350);
+                if (giftType === "1") { bg.addColorStop(0, "#0f172a"); bg.addColorStop(0.5, "#1e1b4b"); bg.addColorStop(1, "#090d16"); }
+                else if (giftType === "2") { bg.addColorStop(0, "#064e3b"); bg.addColorStop(0.5, "#0f3d36"); bg.addColorStop(1, "#051916"); }
+                else { bg.addColorStop(0, "#111827"); bg.addColorStop(0.5, "#1e1b2e"); bg.addColorStop(1, "#090d16"); }
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1350);
 
-                // Ornate outer double gold frame
-                ctx.strokeStyle = "#fbbf24";
-                ctx.lineWidth = 8;
-                drawRoundRect(ctx, 44, 44, 992, 1262, 42);
-                ctx.stroke();
-                ctx.strokeStyle = "rgba(253, 224, 71, 0.35)";
-                ctx.lineWidth = 2;
-                drawRoundRect(ctx, 64, 64, 952, 1222, 32);
-                ctx.stroke();
+                ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 8; drawRoundRect(ctx, 44, 44, 992, 1262, 42); ctx.stroke();
+                ctx.strokeStyle = "rgba(253, 224, 71, 0.35)"; ctx.lineWidth = 2; drawRoundRect(ctx, 64, 64, 952, 1222, 32); ctx.stroke();
 
-                // Top sunrise glow
                 var sunGlow = ctx.createRadialGradient(540, 210, 10, 540, 210, 260);
-                sunGlow.addColorStop(0, "rgba(253, 224, 71, 0.34)");
-                sunGlow.addColorStop(1, "rgba(253, 224, 71, 0)");
-                ctx.fillStyle = sunGlow;
-                ctx.fillRect(0, 0, 1080, 520);
+                sunGlow.addColorStop(0, "rgba(253, 224, 71, 0.34)"); sunGlow.addColorStop(1, "rgba(253, 224, 71, 0)");
+                ctx.fillStyle = sunGlow; ctx.fillRect(0, 0, 1080, 520);
 
                 ctx.textAlign = "center";
-                ctx.fillStyle = "#fde047";
-                ctx.font = "900 32px sans-serif";
+                ctx.fillStyle = "#fde047"; ctx.font = "900 32px sans-serif";
                 ctx.fillText("2027 정미년(丁未年) · 1월 1일 새해 기념 카드", 540, 145);
 
                 if (B.recipient) {
-                    ctx.fillStyle = "#fef3c7";
-                    ctx.font = "800 34px sans-serif";
+                    ctx.fillStyle = "#fef3c7"; ctx.font = "800 34px sans-serif";
                     ctx.fillText("To. " + B.recipient, 540, 205);
                 }
 
-                // Inner Ivory/Gold Card Body
-                ctx.fillStyle = "#fffdf7";
-                drawRoundRect(ctx, 104, 255, 872, 820, 36);
-                ctx.fill();
-                ctx.strokeStyle = "#f59e0b";
-                ctx.lineWidth = 5;
-                ctx.stroke();
+                ctx.fillStyle = "#fffdf7"; drawRoundRect(ctx, 104, 255, 872, 820, 36); ctx.fill();
+                ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 5; ctx.stroke();
 
                 if (giftType === "1") {
                     var sc = getCurrentScratchItem();
-                    drawRoundRect(ctx, 210, 310, 660, 64, 32);
-                    ctx.fillStyle = "#991b1b"; ctx.fill();
-                    ctx.fillStyle = "#fef08a"; ctx.font = "900 28px sans-serif";
-                    ctx.fillText(sc.badge, 540, 352);
-
-                    ctx.font = "900 100px sans-serif";
-                    ctx.fillText(sc.emoji, 540, 490);
-
-                    ctx.fillStyle = "#7f1d1d"; ctx.font = "900 44px serif";
-                    wrapCanvasText(ctx, sc.title, 540, 585, 760, 62);
-
-                    ctx.fillStyle = "#1e293b"; ctx.font = "700 32px sans-serif";
-                    wrapCanvasText(ctx, sc.desc, 540, 745, 760, 52);
+                    drawRoundRect(ctx, 210, 310, 660, 64, 32); ctx.fillStyle = "#991b1b"; ctx.fill();
+                    ctx.fillStyle = "#fef08a"; ctx.font = "900 28px sans-serif"; ctx.fillText(sc.badge, 540, 352);
+                    ctx.font = "900 100px sans-serif"; ctx.fillText(sc.emoji, 540, 490);
+                    ctx.fillStyle = "#7f1d1d"; ctx.font = "900 44px serif"; wrapCanvasText(ctx, sc.title, 540, 585, 760, 62);
+                    ctx.fillStyle = "#1e293b"; ctx.font = "700 32px sans-serif"; wrapCanvasText(ctx, sc.desc, 540, 745, 760, 52);
                 } else if (giftType === "2") {
                     var yo = lastYutOutcome || (YUT_OUTCOMES[B.target] || YUT_OUTCOMES.parent)[0];
-                    // Draw 4 Yut sticks
                     for (var i = 0; i < 4; i++) {
                         var sx = 305 + i * 130;
                         drawRoundRect(ctx, sx, 315, 76, 195, 34);
-                        ctx.fillStyle = yo.sticks[i] === 1 ? "#fde68a" : "#7c2d12";
-                        ctx.fill();
-                        ctx.strokeStyle = yo.sticks[i] === 1 ? "#92400e" : "#fde047";
-                        ctx.lineWidth = 4;
-                        ctx.stroke();
-                        ctx.fillStyle = yo.sticks[i] === 1 ? "#78350f" : "#fde68a";
-                        ctx.font = "900 34px serif";
+                        ctx.fillStyle = yo.sticks[i] === 1 ? "#fde68a" : "#7c2d12"; ctx.fill();
+                        ctx.strokeStyle = yo.sticks[i] === 1 ? "#92400e" : "#fde047"; ctx.lineWidth = 4; ctx.stroke();
+                        ctx.fillStyle = yo.sticks[i] === 1 ? "#78350f" : "#fde68a"; ctx.font = "900 34px serif";
                         ctx.fillText(yo.sticks[i] === 1 ? "福" : "27", sx + 38, 425);
                     }
-                    drawRoundRect(ctx, 220, 550, 640, 64, 32);
-                    ctx.fillStyle = "#065f46"; ctx.fill();
-                    ctx.fillStyle = "#fef08a"; ctx.font = "900 30px sans-serif";
-                    ctx.fillText(yo.rank, 540, 592);
-
-                    ctx.fillStyle = "#7f1d1d"; ctx.font = "900 42px serif";
-                    wrapCanvasText(ctx, yo.title, 540, 695, 760, 58);
-
-                    ctx.fillStyle = "#1e293b"; ctx.font = "700 31px sans-serif";
-                    wrapCanvasText(ctx, yo.desc, 540, 835, 760, 50);
+                    drawRoundRect(ctx, 220, 550, 640, 64, 32); ctx.fillStyle = "#065f46"; ctx.fill();
+                    ctx.fillStyle = "#fef08a"; ctx.font = "900 30px sans-serif"; ctx.fillText(yo.rank, 540, 592);
+                    ctx.fillStyle = "#7f1d1d"; ctx.font = "900 42px serif"; wrapCanvasText(ctx, yo.title, 540, 695, 760, 58);
+                    ctx.fillStyle = "#1e293b"; ctx.font = "700 31px sans-serif"; wrapCanvasText(ctx, yo.desc, 540, 835, 760, 50);
                 } else {
-                    drawRoundRect(ctx, 160, 305, 760, 96, 22);
-                    ctx.fillStyle = "#78350f"; ctx.fill();
-                    ctx.fillStyle = "#fef08a"; ctx.font = "900 36px sans-serif";
-                    ctx.fillText("✈️ 2027 FIRST CLASS VIP 탑승권", 540, 366);
+                    drawRoundRect(ctx, 160, 305, 760, 96, 22); ctx.fillStyle = "#78350f"; ctx.fill();
+                    ctx.fillStyle = "#fef08a"; ctx.font = "900 36px sans-serif"; ctx.fillText("✈️ 2027 FIRST CLASS VIP 탑승권", 540, 366);
+                    ctx.fillStyle = "#0f172a"; ctx.font = "900 48px sans-serif"; ctx.fillText("2026  ━━━ ✈️ ━━━  2027 대박", 540, 495);
 
-                    ctx.fillStyle = "#0f172a"; ctx.font = "900 48px sans-serif";
-                    ctx.fillText("2026  ━━━ ✈️ ━━━  2027 대박", 540, 495);
-
-                    drawRoundRect(ctx, 170, 545, 740, 115, 22);
-                    ctx.fillStyle = "#fef3c7"; ctx.fill();
+                    drawRoundRect(ctx, 170, 545, 740, 115, 22); ctx.fillStyle = "#fef3c7"; ctx.fill();
                     ctx.strokeStyle = "#d97706"; ctx.lineWidth = 3; ctx.stroke();
-                    ctx.fillStyle = "#92400e"; ctx.font = "800 24px sans-serif";
-                    ctx.fillText("2027 나의 새해 1호 소원", 540, 588);
-                    ctx.fillStyle = "#0f172a"; ctx.font = "900 38px sans-serif";
-                    ctx.fillText(selectedWishText, 540, 638);
+                    ctx.fillStyle = "#92400e"; ctx.font = "800 24px sans-serif"; ctx.fillText("2027 나의 새해 1호 소원", 540, 588);
+                    ctx.fillStyle = "#0f172a"; ctx.font = "900 38px sans-serif"; ctx.fillText(selectedWishText, 540, 638);
 
-                    ctx.fillStyle = "#991b1b"; ctx.font = "900 28px sans-serif";
-                    ctx.fillText("🎁 " + B.sender + " 특별 혜택", 540, 735);
-                    ctx.fillStyle = "#0f172a"; ctx.font = "900 38px serif";
-                    wrapCanvasText(ctx, B.coupon, 540, 795, 740, 56);
+                    ctx.fillStyle = "#991b1b"; ctx.font = "900 28px sans-serif"; ctx.fillText("🎁 " + B.sender + " 특별 혜택", 540, 735);
+                    ctx.fillStyle = "#0f172a"; ctx.font = "900 38px serif"; wrapCanvasText(ctx, B.coupon, 540, 795, 740, 56);
 
-                    // BOARDED 2027 Stamp
-                    ctx.save();
-                    ctx.translate(770, 965);
-                    ctx.rotate(-0.14);
-                    ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 6;
-                    drawRoundRect(ctx, -145, -52, 290, 104, 18);
+                    ctx.save(); ctx.translate(770, 965); ctx.rotate(-0.14);
+                    ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 6; drawRoundRect(ctx, -145, -52, 290, 104, 18);
                     ctx.fillStyle = "rgba(254, 226, 226, 0.9)"; ctx.fill(); ctx.stroke();
-                    ctx.fillStyle = "#b91c1c"; ctx.font = "900 32px sans-serif";
-                    ctx.fillText("BOARDED 2027", 0, 12);
+                    ctx.fillStyle = "#b91c1c"; ctx.font = "900 32px sans-serif"; ctx.fillText("BOARDED 2027", 0, 12);
                     ctx.restore();
                 }
 
-                // Footer Sender Signature + BYEOLHA Mark
-                ctx.fillStyle = "#fef08a";
-                ctx.font = "900 36px serif";
-                ctx.fillText("— 마음을 담아, " + B.sender + " 드림 —", 540, 1168);
+                ctx.fillStyle = "#fef08a"; ctx.font = "900 36px serif"; ctx.fillText("— 마음을 담아, " + B.sender + " 드림 —", 540, 1168);
+                ctx.fillStyle = "rgba(255, 255, 255, 0.65)"; ctx.font = "800 24px sans-serif"; ctx.fillText("BYEOLHA · 2027 HAPPY NEW YEAR", 540, 1236);
 
-                ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
-                ctx.font = "800 24px sans-serif";
-                ctx.fillText("BYEOLHA · 2027 HAPPY NEW YEAR", 540, 1236);
-
-                // Export via Blob URL (Zero huge base64 strings)
                 cv.toBlob(function (blob) {
                     if (!blob) return;
                     if (lastPngBlobUrl) URL.revokeObjectURL(lastPngBlobUrl);
                     lastPngBlobUrl = URL.createObjectURL(blob);
-
-                    // Trigger direct download
-                    var a = document.createElement("a");
-                    a.href = lastPngBlobUrl;
+                    var a = document.createElement("a"); a.href = lastPngBlobUrl;
                     a.download = "2027_새해카드_" + B.sender.replace(/\s+/g, "_") + ".png";
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-
-                    // Also open long-press fallback modal for KakaoTalk iOS WebView users
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
                     document.getElementById("pngPreviewImg").src = lastPngBlobUrl;
                     document.getElementById("pngSaveModal").classList.add("open");
                     triggerHaptic("tap1", false);
@@ -1854,7 +1757,6 @@
                 showToast("다운로드를 다시 요청했습니다 ⬇️");
             });
 
-            // REPLAY & CONTROLS
             document.getElementById("replayCardBtn").addEventListener("click", function () {
                 document.getElementById("yutResultBox").classList.add("hidden");
                 document.getElementById("saveYutPngBtn").classList.add("hidden");
@@ -1883,7 +1785,6 @@
                 if (!soundOn) stopBgm(); else if (!s1.classList.contains("active")) startBgm();
             });
 
-            // DIRECTOR MODAL
             var modal = document.getElementById("directorModal");
             var dirNameInput = document.getElementById("dirNameInput");
             var dirRecipientInput = document.getElementById("dirRecipientInput");
