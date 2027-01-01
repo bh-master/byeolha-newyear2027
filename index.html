@@ -398,6 +398,15 @@
             transition: transform 0.15s ease;
         }
         .action-btn-gold:active { transform: scale(0.96); }
+        .action-btn-kakao {
+            width: 100%; padding: 14px 16px; border-radius: 15px; border: 0;
+            background: #fee500; color: #191919;
+            font-size: 14.5px; font-weight: 900; cursor: pointer;
+            box-shadow: 0 10px 24px rgba(254, 229, 0, 0.34);
+            transition: transform 0.15s ease;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .action-btn-kakao:active { transform: scale(0.96); }
         .action-btn-ruby {
             width: 100%; padding: 13px 16px; border-radius: 15px; border: 0;
             background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #991b1b 100%);
@@ -488,7 +497,7 @@
     <script>
         (function () {
             "use strict";
-            var DEFAULT_SENDER_RAW = "열정마스터 정규화";
+            var DEFAULT_SENDER_RAW = "";
             var DEFAULT_RECIPIENT_RAW = "";
             var DEFAULT_THEME = "board";
             var DEFAULT_TARGET = "friend";
@@ -501,6 +510,9 @@
             var LOCKED_HOST = "bh-master.github.io";
             var LOCKED_PATH = "/byeolha-newyear2027";
             var ANALYTICS_ENDPOINT = "";
+            var KAKAO_JS_KEY = "9e3d7abae0ec342be4e4668b2c24e9e1";
+            var KAKAO_BTN_TEXT = "🎁 2027 새해 선물 열기";
+            var OG_IMAGE_URL = "https://bh-master.github.io/byeolha-newyear2027/og-2027-v2.jpg?v=42";
 
             if (DEFAULT_SENDER_RAW.indexOf("__") === 0) DEFAULT_SENDER_RAW = "";
             if (DEFAULT_RECIPIENT_RAW.indexOf("__") === 0) DEFAULT_RECIPIENT_RAW = "";
@@ -512,6 +524,9 @@
             if (LOCKED_HOST.indexOf("__") === 0) LOCKED_HOST = "bh-master.github.io";
             if (LOCKED_PATH.indexOf("__") === 0) LOCKED_PATH = "/byeolha-newyear2027";
             if (ANALYTICS_ENDPOINT.indexOf("__") === 0) ANALYTICS_ENDPOINT = "";
+            if (KAKAO_JS_KEY.indexOf("__") === 0) KAKAO_JS_KEY = "";
+            if (KAKAO_BTN_TEXT.indexOf("__") === 0 || !KAKAO_BTN_TEXT) KAKAO_BTN_TEXT = "🎁 2027 새해 선물 열기";
+            if (OG_IMAGE_URL.indexOf("__") === 0) OG_IMAGE_URL = DEFAULT_BASE_URL + "og-2027-v2.jpg";
 
             var FALLBACK_PARENT_SENDER = "우리 관장님";
             var FALLBACK_FRIEND_SENDER = "우리 관장";
@@ -689,6 +704,9 @@
                 lockedHost: LOCKED_HOST,
                 lockedPath: LOCKED_PATH,
                 analyticsEndpoint: ANALYTICS_ENDPOINT,
+                kakaoJsKey: KAKAO_JS_KEY,
+                kakaoBtnText: KAKAO_BTN_TEXT,
+                ogImageUrl: OG_IMAGE_URL,
                 defaultBaseUrl: DEFAULT_BASE_URL,
                 THEME_META: THEME_META,
                 GIFT_TRIGGER_META: GIFT_TRIGGER_META,
@@ -1091,7 +1109,8 @@
                     </div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
-                    <button id="copyShareMsgBtn" type="button" class="action-btn-gold">💬 카톡 발송용 문구 + 전용 링크 원클릭 복사</button>
+                    <button id="sendKakaoCardBtn" type="button" class="action-btn-kakao">💬 카카오톡 버튼형 카드로 바로 보내기 (주소 숨김)</button>
+                    <button id="copyShareMsgBtn" type="button" class="action-btn-gold" style="font-size:13px;padding:11px 14px;">📋 문구 + 링크 텍스트로 복사 (문자·밴드·비상용)</button>
                     <button id="previewMySettingBtn" type="button" style="width:100%;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,0.2);background:#1e293b;color:#fde68a;font-size:12.5px;font-weight:800;cursor:pointer;">👀 내 이름·설정으로 화면에서 바로 미리보기</button>
                 </div>
             </div>
@@ -1888,6 +1907,119 @@
                 try { document.execCommand("copy"); } catch (e) {}
                 document.body.removeChild(ta);
             }
+
+            // KAKAO OFFICIAL BUTTON-STYLE FEED CARD SHARE (RESILIENT LOADER + FALLBACK)
+            var kakaoSdkLoading = false;
+            var kakaoSdkCallbacks = [];
+
+            function ensureKakaoSdkLoaded(cb) {
+                if (!B.kakaoJsKey) { cb(false, "NO_KEY"); return; }
+                if (window.Kakao) {
+                    try {
+                        if (!window.Kakao.isInitialized()) window.Kakao.init(B.kakaoJsKey);
+                        cb(true);
+                    } catch (e) { cb(false, "INIT_ERR"); }
+                    return;
+                }
+                kakaoSdkCallbacks.push(cb);
+                if (kakaoSdkLoading) return;
+                kakaoSdkLoading = true;
+                var sc = document.createElement("script");
+                sc.src = "https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js";
+                sc.async = true;
+                sc.onload = function () {
+                    kakaoSdkLoading = false;
+                    var ok = false;
+                    try {
+                        if (window.Kakao) {
+                            if (!window.Kakao.isInitialized()) window.Kakao.init(B.kakaoJsKey);
+                            ok = true;
+                        }
+                    } catch (e) { ok = false; }
+                    while (kakaoSdkCallbacks.length) kakaoSdkCallbacks.shift()(ok, ok ? "" : "INIT_ERR");
+                };
+                sc.onerror = function () {
+                    kakaoSdkLoading = false;
+                    while (kakaoSdkCallbacks.length) kakaoSdkCallbacks.shift()(false, "LOAD_ERR");
+                };
+                document.head.appendChild(sc);
+            }
+
+            // Preload Kakao SDK silently if key is configured
+            if (B.kakaoJsKey) {
+                setTimeout(function () { ensureKakaoSdkLoaded(function () {}); }, 600);
+            }
+
+            function buildShareUrlOnly() {
+                var p = new URLSearchParams();
+                p.set("target", B.target);
+                p.set("theme", B.theme);
+                p.set("name", B.sender);
+                if (B.recipient) p.set("to", B.recipient);
+                p.set("tone", B.tone);
+                p.set("gift", B.gift);
+                if (B.customMsg) p.set("customMsg", B.customMsg);
+                if (B.gift === "3" && B.coupon) p.set("coupon", B.coupon);
+                p.set("p", "1");
+                return getProductionBaseUrl() + "?" + p.toString();
+            }
+
+            document.getElementById("sendKakaoCardBtn").addEventListener("click", function () {
+                applyDirectorChanges();
+                triggerHaptic("tap1", false);
+                var shareUrl = buildShareUrlOnly();
+                var subj = B.sender + B.attachSubjectParticle(B.sender);
+                var giftLabel = B.gift === "1" ? "황금 스크래치 카드" : (B.gift === "2" ? "새해 전통 윷점" : "2027 VIP 퍼스트클래스 탑승권");
+                var toPrefix = B.recipient ? ("[" + B.recipient + "께] ") : "";
+                var themeAction = B.theme === "tteokguk" ? "복(福) 떡국 끓이고" : (B.theme === "bell" ? "보신각 종 울리고" : "액운 송판 격파하고");
+
+                var cardTitle = toPrefix + "🌅 " + subj + " 2027 새해 선물을 보냈어요!";
+                var cardDesc = themeAction + " [" + giftLabel + "] 선물을 열어보세요 ✨";
+                var imgUrl = B.ogImageUrl || (getProductionBaseUrl().replace(/index\.html$/, "") + "og-2027-v2.jpg");
+
+                if (!B.kakaoJsKey) {
+                    copyToClipboardSafe(buildShareKakaoPayload());
+                    showToast("카카오 JS 키 미설정 → 문구+링크로 자동 복사되었습니다! (패치기 5번에서 키 입력 가능)");
+                    return;
+                }
+
+                showToast("카카오톡 버튼형 카드를 불러오는 중... 💬");
+                ensureKakaoSdkLoaded(function (ready) {
+                    if (!ready || !window.Kakao || !window.Kakao.Share) {
+                        copyToClipboardSafe(buildShareKakaoPayload());
+                        showToast("카톡 SDK 연결 지연 → 문구+링크로 자동 복사되었습니다! 💬");
+                        return;
+                    }
+                    try {
+                        window.Kakao.Share.sendDefault({
+                            objectType: "feed",
+                            content: {
+                                title: cardTitle,
+                                description: cardDesc,
+                                imageUrl: imgUrl,
+                                imageWidth: 1200,
+                                imageHeight: 630,
+                                link: {
+                                    mobileWebUrl: shareUrl,
+                                    webUrl: shareUrl
+                                }
+                            },
+                            buttons: [
+                                {
+                                    title: B.kakaoBtnText || "🎁 2027 새해 선물 열기",
+                                    link: {
+                                        mobileWebUrl: shareUrl,
+                                        webUrl: shareUrl
+                                    }
+                                }
+                            ]
+                        });
+                    } catch (err) {
+                        copyToClipboardSafe(buildShareKakaoPayload());
+                        showToast("카카오 Web 도메인 등록을 확인해 주세요! (임시로 링크를 복사했습니다)");
+                    }
+                });
+            });
 
             document.getElementById("copyShareMsgBtn").addEventListener("click", function () {
                 applyDirectorChanges();
